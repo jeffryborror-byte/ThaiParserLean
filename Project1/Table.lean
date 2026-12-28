@@ -116,15 +116,15 @@ open QTable
 
 -- a subset of UNI (ReferenceTables.q)
 def uni : Table := (Table.ofCols? #[
-  ("id",    ⟨.sym,  #["KO_KAI", "KHO_KHAI", "NGO_NGU", "YO_YAK", "WO_WAEN", "O_ANG",
+  ("id",    ⟨.sym,  #["KO_KAI", "KHO_KHAI", "NGO_NGU", "NO_NU", "YO_YAK", "WO_WAEN", "O_ANG",
                       "SARA_A", "MAI_HAN_AKAT", "SARA_AA", "SARA_I", "SARA_U", "SARA_E",
                       "MAIYAMOK", "MAI_EK", "MAI_TRI", "THANTHAKHAT"]⟩),
-  ("ord",   ⟨.int,  #[1, 2, 7, 34, 39, 45, 48, 49, 50, 52, 56, 64, 70, 72, 74, 76]⟩),
-  ("glyph", ⟨.char, #['ก', 'ข', 'ง', 'ย', 'ว', 'อ', 'ะ', 'ั', 'า', 'ิ', 'ุ', 'เ', 'ๆ', '่', '๊', '์']⟩),
-  ("typ",   ⟨.char, #['c', 'c', 'c', 'y', 'w', 'o', 'v', 'v', 'v', 'v', 'v', 'a', 'p', 't', 't', 'x']⟩),
-  ("pos",   ⟨.sym,  #["", "", "", "", "", "", "post", "sup", "post", "sup", "sub", "pre",
+  ("ord",   ⟨.int,  #[1, 2, 7, 25, 34, 39, 45, 48, 49, 50, 52, 56, 64, 70, 72, 74, 76]⟩),
+  ("glyph", ⟨.char, #['ก', 'ข', 'ง', 'น', 'ย', 'ว', 'อ', 'ะ', 'ั', 'า', 'ิ', 'ุ', 'เ', 'ๆ', '่', '๊', '์']⟩),
+  ("typ",   ⟨.char, #['c', 'c', 'c', 'c', 'y', 'w', 'o', 'v', 'v', 'v', 'v', 'v', 'a', 'p', 't', 't', 'x']⟩),
+  ("pos",   ⟨.sym,  #["", "", "", "", "", "", "", "post", "sup", "post", "sup", "sub", "pre",
                       "", "sup", "sup", "sup"]⟩),
-  ("break", ⟨.sym,  #["", "", "", "", "noclose", "noclose", "end", "notend", "", "", "", "beg",
+  ("break", ⟨.sym,  #["", "", "", "", "", "noclose", "noclose", "end", "notend", "", "", "", "beg",
                       "", "", "", ""]⟩)
   ]).getD ⟨⟨#[], #[], rfl⟩, 0⟩
 
@@ -194,7 +194,8 @@ instance : TableRow UniRow where
 def tones : Array UniRow := #[
   { id := "MAI_EK",  ord := 72, glyph := '่', typ := 't', pos := "sup", brk := "" },
   { id := "MAI_THO", ord := 73, glyph := '้', typ := 't', pos := "sup", brk := "" },
-  { id := "MAI_TRI", ord := 74, glyph := '๊', typ := 't', pos := "sup", brk := "" } ]
+  { id := "MAI_TRI", ord := 74, glyph := '๊', typ := 't', pos := "sup", brk := "" },
+  { id := "MAI_CHATTAWA", ord := 75, glyph := '๋', typ := 't', pos := "sup", brk := "" } ]
 #eval (Table.ofRows tones).map toString |>.getD "" |> IO.println
 -- round trip: table -> rows -> table gives the same table
 #eval do
@@ -215,5 +216,6 @@ def UniRow.byGlyph? (t : Table) (g : Char) : Option UniRow :=
   t.idxOf? "glyph" .char g >>= UniRow.of? t
 
 #eval UniRow.byId? uni "SARA_AA"
+#eval UniRow.byId? uni "NO_NU"
 #eval UniRow.byGlyph? uni 'ๆ'
 #eval UniRow.byGlyph? uni 'x'
